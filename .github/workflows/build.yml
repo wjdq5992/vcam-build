@@ -7,20 +7,32 @@ on:
 
 jobs:
   build:
-    runs-on: macos-13
+    runs-on: ubuntu-22.04
     steps:
       - name: 检出源码
         uses: actions/checkout@v4
 
-      - name: 安装打包依赖
-        run: brew install dpkg
+      - name: 安装编译依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang make dpkg fakeroot git curl xz-utils python3
 
       - name: 安装 Theos
-        run: git clone --depth 1 --recurse-submodules https://github.com/theos/theos.git "$HOME/theos"
+        run: |
+          git clone --depth 1 --recurse-submodules https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: 下载 iOS 16.5 SDK
+        run: |
+          mkdir -p "$HOME/theos/sdks"
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git /tmp/theos-sdks
+          cd /tmp/theos-sdks
+          git sparse-checkout set iPhoneOS16.5.sdk
+          cp -r iPhoneOS16.5.sdk "$HOME/theos/sdks/"
 
       - name: 编译 tweak
         env:
-          THEOS: ${{ runner.home }}/theos
+          THEOS: /home/runner/theos
         run: |
           make clean || true
           make package
