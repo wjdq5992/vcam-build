@@ -56,8 +56,14 @@ didOutputSampleBuffer:(CMSampleBufferRef)sampleBuffer
             CMTime dur = CMSampleBufferGetDuration(sampleBuffer);
             CMSampleBufferRef newBuf = NULL;
             CMFormatDescriptionRef fmt = CMSampleBufferGetFormatDescription(sampleBuffer);
-            if (CMSampleBufferCreate(kCFAllocatorDefault, NULL, false, NULL, NULL,
-                                     fmt, 1, 1, &pts, &dur, 1, &final, &newBuf) == noErr) {
+            CMSampleTimingInfo timing = {
+                .duration = dur,
+                .presentationTimeStamp = pts,
+                .decodeTimeStamp = kCMTimeInvalid
+            };
+            if (fmt && CMSampleBufferCreateForImageBuffer(kCFAllocatorDefault, final, true,
+                                     NULL, NULL, (CMVideoFormatDescriptionRef)fmt,
+                                     &timing, &newBuf) == noErr) {
                 id orig = self.originalDelegate;
                 if ([orig respondsToSelector:_cmd]) {
                     ((void (*)(id, SEL, id, CMSampleBufferRef, id))objc_msgSend)(

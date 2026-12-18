@@ -26,9 +26,9 @@ static NSData *VCAMJPEGFromPixelBuffer(CVPixelBufferRef pb) {
     if (!cg) return nil;
     NSMutableData *mData = [NSMutableData data];
     CGImageDestinationRef dest = CGImageDestinationCreateWithData(
-        (__bridge CFMutableDataRef)mData, kUTTypeJPEG, 1, NULL);
+        (__bridge CFMutableDataRef)mData, CFSTR("public.jpeg"), 1, NULL);
     if (dest) {
-        NSDictionary *props = @{(__bridge id)kCGImagePropertyJPEGQuality: @(0.95f)};
+        NSDictionary *props = @{@"kCGImagePropertyJPEGQuality": @(0.95f)};
         CGImageDestinationAddImage(dest, cg, (__bridge CFDictionaryRef)props);
         CGImageDestinationFinalize(dest);
         CFRelease(dest);
