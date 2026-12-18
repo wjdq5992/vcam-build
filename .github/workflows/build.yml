@@ -1,0 +1,42 @@
+name: 编译 VCam 成品 (deb + dylib)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: 检出源码
+        uses: actions/checkout@v4
+
+      - name: 安装打包依赖
+        run: brew install dpkg
+
+      - name: 安装 Theos
+        run: git clone --depth 1 --recurse-submodules https://github.com/theos/theos.git "$HOME/theos"
+
+      - name: 编译 tweak
+        env:
+          THEOS: ${{ runner.home }}/theos
+        run: |
+          make clean || true
+          make package
+
+      - name: 上传 .deb 安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: VCam-安装包-deb
+          path: packages/*.deb
+          if-no-files-found: error
+
+      - name: 上传 .dylib 本体
+        uses: actions/upload-artifact@v4
+        with:
+          name: VCam-dylib-本体
+          path: |
+            .theos/obj/VCam.dylib
+            .theos/obj/debug/VCam.dylib
+          if-no-files-found: warn

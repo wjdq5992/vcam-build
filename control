@@ -1,0 +1,9 @@
+Package: com.vcamtest.tweak
+Name: VCam Tweak
+Version: 0.1.0
+Architecture: iphoneos-arm
+Description: 独立复刻的虚拟摄像头注入插件（去授权测试版）
+Maintainer: local-test
+Author: local-test
+Section: Tweaks
+Depends: mobilesubstrate
