@@ -29,7 +29,7 @@ VCam_FILES = Tweak.xm \
 VCam_FRAMEWORKS = Foundation AVFoundation CoreMedia CoreVideo VideoToolbox \
                   UIKit QuartzCore CoreImage ImageIO Accelerate AudioToolbox MobileCoreServices
 
-VCam_CFLAGS = -fobjc-arc -Wno-unused-parameter -Wno-deprecated-declarations
+VCam_CFLAGS = -fobjc-arc -Wno-unused-parameter -Wno-deprecated-declarations -Wno-error
 
 include $(THEOS_MAKE_PATH)/tweak.mk
 

@@ -198,7 +198,7 @@
     NSData *nd = [NSData dataWithBytes:payload length:plen];
     // 简单透传给解码器：把 RTP payload 当成下一步可处理的 NALU/AAC
     // 原版处理 SPS/PPS、FU-A 分片、AAC ASC 合成，这里保留接口
-    (void)pt; (void)seq; (void)ts;
+    (void)pt; (void)seq; (void)ts; (void)nd;
     if (_decoder) {
         // RTSP 数据走解码器的 raw 通道（复用 VCU1 解包逻辑需先转成私有包）
         // 简化：直接喂原始字节，由解码器内部按 SPS/PPS 自适应
