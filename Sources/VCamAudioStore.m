@@ -5,7 +5,7 @@
 #import "VCamAudioStore.h"
 
 @interface VCamAudioStore ()
-@property (nonatomic, strong) NSMutableArray<CMSampleBufferRef> *ring; // 存 CMSampleBufferRef
+@property (nonatomic, strong) NSMutableArray<id> *ring; // 存桥接后的 CMSampleBufferRef 与 NSNull 占位
 @property (nonatomic, assign) NSUInteger head;
 @property (nonatomic, assign) NSUInteger capacity;
 @end
